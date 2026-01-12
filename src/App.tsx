@@ -16,6 +16,7 @@ import { NostrProvider } from '@/providers/NostrProvider'
 import { PinListProvider } from '@/providers/PinListProvider'
 import { PinnedUsersProvider } from '@/providers/PinnedUsersProvider'
 import { ScreenSizeProvider } from '@/providers/ScreenSizeProvider'
+import { SpellsProvider } from '@/providers/SpellsProvider'
 import { ThemeProvider } from '@/providers/ThemeProvider'
 import { TranslationServiceProvider } from '@/providers/TranslationServiceProvider'
 import { UserPreferencesProvider } from '@/providers/UserPreferencesProvider'
@@ -41,14 +42,16 @@ export default function App(): JSX.Element {
                               <EmojiPackProvider>
                                 <PinListProvider>
                                   <PinnedUsersProvider>
-                                    <FeedProvider>
+                                    <SpellsProvider>
+                                      <FeedProvider>
                                       <MediaUploadServiceProvider>
                                         <KindFilterProvider>
                                           <PageManager />
                                           <Toaster />
                                         </KindFilterProvider>
                                       </MediaUploadServiceProvider>
-                                    </FeedProvider>
+                                      </FeedProvider>
+                                    </SpellsProvider>
                                   </PinnedUsersProvider>
                                 </PinListProvider>
                               </EmojiPackProvider>

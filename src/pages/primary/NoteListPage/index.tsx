@@ -24,6 +24,7 @@ import FeedButton from './FeedButton'
 import FollowingFeed from './FollowingFeed'
 import PinnedFeed from './PinnedFeed'
 import RelaysFeed from './RelaysFeed'
+import SpellFeed from './SpellFeed'
 
 const NoteListPage = forwardRef<TPageRef>((_, ref) => {
   const { t } = useTranslation()
@@ -63,10 +64,15 @@ const NoteListPage = forwardRef<TPageRef>((_, ref) => {
   } else if (feedInfo.feedType === 'pinned' && !pubkey) {
     switchFeed(null)
     return null
+  } else if (feedInfo.feedType === 'spell' && !pubkey) {
+    switchFeed(null)
+    return null
   } else if (feedInfo.feedType === 'following') {
     content = <FollowingFeed />
   } else if (feedInfo.feedType === 'pinned') {
     content = <PinnedFeed />
+  } else if (feedInfo.feedType === 'spell') {
+    content = <SpellFeed />
   } else {
     content = (
       <>

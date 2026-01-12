@@ -87,6 +87,7 @@ export const ExtendedKind = {
   PICTURE: 20,
   VIDEO: 21,
   SHORT_VIDEO: 22,
+  SPELL: 777,
   POLL: 1068,
   POLL_RESPONSE: 1018,
   COMMENT: 1111,

@@ -6,7 +6,8 @@ import { useFavoriteRelays } from '@/providers/FavoriteRelaysProvider'
 import { useFeed } from '@/providers/FeedProvider'
 import { useNostr } from '@/providers/NostrProvider'
 import { usePinnedUsers } from '@/providers/PinnedUsersProvider'
-import { Settings2, Star, UsersRound } from 'lucide-react'
+import { useSpells } from '@/providers/SpellsProvider'
+import { Settings2, Sparkles, Star, UsersRound } from 'lucide-react'
 import { useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
 import RelayIcon from '../RelayIcon'
@@ -18,11 +19,13 @@ export default function FeedSwitcher({ close }: { close?: () => void }) {
   const { relaySets, favoriteRelays } = useFavoriteRelays()
   const { feedInfo, switchFeed } = useFeed()
   const { pinnedPubkeySet } = usePinnedUsers()
+  const { spells } = useSpells()
   const filteredRelaySets = useMemo(
     () => relaySets.filter((set) => set.relayUrls.length > 0),
     [relaySets]
   )
   const hasRelays = filteredRelaySets.length > 0 || favoriteRelays.length > 0
+  const hasSpells = pubkey && spells.length > 0
 
   return (
     <div className="space-y-4">
@@ -107,6 +110,37 @@ export default function FeedSwitcher({ close }: { close?: () => void }) {
                 <div className="flex gap-3 items-center w-full">
                   <RelayIcon url={relay} className="shrink-0" />
                   <div className="flex-1 w-0 truncate">{simplifyUrl(relay)}</div>
+                </div>
+              </FeedSwitcherItem>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {/* Spells Section */}
+      {hasSpells && (
+        <div className="space-y-2">
+          <SectionHeader title={t('Spells')} />
+          <div className="space-y-1.5">
+            {spells.map((spell) => (
+              <FeedSwitcherItem
+                key={spell.id}
+                isActive={feedInfo?.feedType === 'spell' && feedInfo.id === spell.id}
+                onClick={() => {
+                  switchFeed('spell', { spellId: spell.id, pubkey })
+                  close?.()
+                }}
+              >
+                <div className="flex gap-3 items-center w-full">
+                  <div className="flex justify-center items-center size-6 shrink-0">
+                    <Sparkles className="size-5" />
+                  </div>
+                  <div className="flex-1 w-0">
+                    <div className="truncate font-medium">{spell.name}</div>
+                    {spell.description && (
+                      <div className="truncate text-xs text-muted-foreground">{spell.description}</div>
+                    )}
+                  </div>
                 </div>
               </FeedSwitcherItem>
             ))}

@@ -7,7 +7,8 @@ import { cn } from '@/lib/utils'
 import { useFavoriteRelays } from '@/providers/FavoriteRelaysProvider'
 import { useFeed } from '@/providers/FeedProvider'
 import { useScreenSize } from '@/providers/ScreenSizeProvider'
-import { ChevronDown, Server, Star, UsersRound } from 'lucide-react'
+import { useSpells } from '@/providers/SpellsProvider'
+import { ChevronDown, Server, Sparkles, Star, UsersRound } from 'lucide-react'
 import { forwardRef, HTMLAttributes, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 
@@ -59,17 +60,26 @@ const FeedSwitcherTrigger = forwardRef<HTMLDivElement, HTMLAttributes<HTMLDivEle
     const { t } = useTranslation()
     const { feedInfo, relayUrls } = useFeed()
     const { relaySets } = useFavoriteRelays()
+    const { getSpellById } = useSpells()
     const activeRelaySet = useMemo(() => {
       return feedInfo?.feedType === 'relays' && feedInfo.id
         ? relaySets.find((set) => set.id === feedInfo.id)
         : undefined
     }, [feedInfo, relaySets])
+    const activeSpell = useMemo(() => {
+      return feedInfo?.feedType === 'spell' && feedInfo.id
+        ? getSpellById(feedInfo.id)
+        : undefined
+    }, [feedInfo, getSpellById])
     const title = useMemo(() => {
       if (feedInfo?.feedType === 'following') {
         return t('Following')
       }
       if (feedInfo?.feedType === 'pinned') {
         return t('Special Follow')
+      }
+      if (feedInfo?.feedType === 'spell') {
+        return activeSpell?.name ?? t('Spell')
       }
       if (relayUrls.length === 0) {
         return t('Choose a feed')
@@ -80,11 +90,12 @@ const FeedSwitcherTrigger = forwardRef<HTMLDivElement, HTMLAttributes<HTMLDivEle
       if (feedInfo?.feedType === 'relays') {
         return activeRelaySet?.name ?? activeRelaySet?.id
       }
-    }, [feedInfo, activeRelaySet])
+    }, [feedInfo, activeRelaySet, activeSpell])
 
     const icon = useMemo(() => {
       if (feedInfo?.feedType === 'following') return <UsersRound />
       if (feedInfo?.feedType === 'pinned') return <Star />
+      if (feedInfo?.feedType === 'spell') return <Sparkles />
       if (feedInfo?.feedType === 'relay' && feedInfo.id) {
         return <RelayIcon url={feedInfo.id} />
       }

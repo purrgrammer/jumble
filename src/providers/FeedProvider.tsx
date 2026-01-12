@@ -14,7 +14,7 @@ type TFeedContext = {
   isReady: boolean
   switchFeed: (
     feedType: TFeedType | null,
-    options?: { activeRelaySetId?: string; pubkey?: string; relay?: string | null }
+    options?: { activeRelaySetId?: string; pubkey?: string; relay?: string | null; spellId?: string }
   ) => Promise<void>
 }
 
@@ -70,6 +70,11 @@ export function FeedProvider({ children }: { children: React.ReactNode }) {
         return await switchFeed('pinned', { pubkey })
       }
 
+      // update spell feed if pubkey changes
+      if (feedInfo?.feedType === 'spell' && pubkey) {
+        return await switchFeed('spell', { spellId: feedInfo.id, pubkey })
+      }
+
       setIsReady(true)
     }
 
@@ -82,6 +87,7 @@ export function FeedProvider({ children }: { children: React.ReactNode }) {
       activeRelaySetId?: string | null
       pubkey?: string | null
       relay?: string | null
+      spellId?: string | null
     } = {}
   ) => {
     if (!feedType) {
@@ -162,6 +168,21 @@ export function FeedProvider({ children }: { children: React.ReactNode }) {
       feedInfoRef.current = newFeedInfo
       storage.setFeedInfo(newFeedInfo, pubkey)
 
+      setRelayUrls([])
+      setIsReady(true)
+      return
+    }
+    if (feedType === 'spell') {
+      if (!options.spellId || !options.pubkey) {
+        setIsReady(true)
+        return
+      }
+      const newFeedInfo = { feedType, id: options.spellId }
+      setFeedInfo(newFeedInfo)
+      feedInfoRef.current = newFeedInfo
+      storage.setFeedInfo(newFeedInfo, pubkey)
+
+      // Spell feeds don't set relay URLs here - SpellFeed component will determine them
       setRelayUrls([])
       setIsReady(true)
       return

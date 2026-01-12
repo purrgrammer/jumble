@@ -113,8 +113,15 @@ export type TAccount = {
 
 export type TAccountPointer = Pick<TAccount, 'pubkey' | 'signerType'>
 
-export type TFeedType = 'following' | 'pinned' | 'relays' | 'relay'
+export type TFeedType = 'following' | 'pinned' | 'relays' | 'relay' | 'spell'
 export type TFeedInfo = { feedType: TFeedType; id?: string } | null
+
+export type TSpell = {
+  id: string
+  name: string
+  description: string
+  event: Event
+}
 
 export type TLanguage = 'en' | 'zh' | 'pl'
 

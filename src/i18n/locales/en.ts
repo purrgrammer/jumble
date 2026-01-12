@@ -663,6 +663,9 @@ export default {
     'Reset to default': 'Reset to default',
     'Default relays description': 'Used to query other users\' relay configurations and as a fallback when users have no relays configured.',
     'Default relays warning': 'Warning: Please do not modify these settings casually, as it may affect your basic experience.',
-    'Invalid relay URL': 'Invalid relay URL'
+    'Invalid relay URL': 'Invalid relay URL',
+    Spells: 'Spells',
+    Spell: 'Spell',
+    'Spell not found': 'Spell not found'
   }
 }
